@@ -1,0 +1,717 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems} % Enables advanced numbering features
+
+
+% 1. Definition Box (Blue) - Creates the master counter
+\newtcolorbox[auto counter, number within=section]{Definition}[2][]{%
+    colback=blue!5!white, 
+    colframe=blue!75!black, 
+    fonttitle=\bfseries, 
+    title=Definition \thetcbcounter: #2, 
+    #1
+}
+
+% 2. Theorem Box (Green) - Shares the Definition counter
+\newtcolorbox[use counter from=Definition]{Theorem}[2][]{%
+    colback=green!5!white, 
+    colframe=green!50!black, 
+    fonttitle=\bfseries, 
+    title=Theorem \thetcbcounter: #2, 
+    #1
+}
+
+% 3. Remark Box (Purple) - Shares the Definition counter
+\newtcolorbox[use counter from=Definition]{Remark}[2][]{%
+    colback=violet!5!white, 
+    colframe=violet!75!black, 
+    fonttitle=\bfseries, 
+    title=Remark \thetcbcounter: #2, 
+    #1
+}
+
+
+% 3. Exercise Box (Purple) - Shares the Definition counter
+\newtcolorbox[use counter from=Definition]{Exercise}[2][]{%
+    colback=violet!5!white, 
+    colframe=violet!75!black, 
+    fonttitle=\bfseries, 
+    title=Remark \thetcbcounter: #2, 
+    #1
+}
+
+
+
+\usepackage{graphicx} % Required for inserting images
+
+\title{Asymptotic Expansions and Perturbation Methods}
+\author{Austin Hoe}
+\date{July 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Lecture 1}
+
+\begin{Definition}{Asymptotic}
+$f(x)$ is asymptotic to $g(x)$ is denoted $f \sim g$ as $x \to x_0$ means
+\begin{equation}
+    \lim_{x \to x_0} \frac{f(x)}{g(x)} =1 
+\end{equation}
+\end{Definition}
+
+It is commonly understood that in an asymptotic approximation with 2 or more terms, all of the terms should be accurate with regard to an appropriate expression.
+\begin{Definition}{Big O Notation}
+    \begin{equation}
+        f(x) = O(g(x))
+    \end{equation}
+    implies $\frac{f(x)}{g(x)}$ is bounded as $x \to x_0$. Useful for orders of magnitude analysis.
+\end{Definition}
+
+\begin{Definition}{small O Notation}
+    \begin{equation}
+        f(x) = o(g(x))
+    \end{equation}
+    implies $f(x) << g(x)$as $x \to x_0$. Meaning that $\lim_{x\to x_0} \frac{f(x)}{g(x)}=0$. Useful for orders of magnitude analysis.
+\end{Definition}
+
+
+\begin{Definition}{Asymptotic Sequence}
+    A sequence of functions $\{\phi_{j}(x)\}$ is called an "asymptotic" sequence as $x\to x_0$, if $\phi_{j+1}(x) << \phi_j(x)$ as $x\to x_0$. Ex.
+    \begin{equation}
+        \frac{1}{x} >>  \frac{1}{x^2} >>  \frac{1}{x^3} >> \cdots , \quad x \to x_0
+    \end{equation}
+\end{Definition}
+
+\begin{Definition}{Asymptotic Expansion}
+    A  functions $f(x)$  has an asymptotic expansion  
+    \begin{equation}
+        f(x) \sim a_1 \phi_1(x) + a_2 \phi_2(x) +  a_3 \phi_3(x) + a_4 \phi_4(x) + \cdots, \quad x\to x_0
+    \end{equation}
+if $\{\phi_j(x)\}$ is an asymptotic sequence and 
+\begin{equation}
+    f(x) - \sum_{j=1}^{n} a_j \phi_{j}(x) << \phi_n(x)
+\end{equation}
+for each $n=1,2,3,\cdots$
+\end{Definition}
+
+Since the asymptotic expansion requires that the remainder be much smaller than the term included in the series, this implies that the $R_n(x) = O(\phi_{n+1}(x))$. In other words, the error is on the same magnitude of the first neglected term. 
+
+
+\section{Lecture 2}
+
+The most important distinction to make is the difference between convergent and divergent series. Suppose
+\begin{equation}
+    S_n = \sum_{j=1}^{n} a_j \phi_j 
+\end{equation}
+is an n-term approximation to a given function $f(x)$.  It is a convergent approximation  if the n-th partial sum approaches $f(x)$
+
+\begin{equation}
+     S_n \to f(x)  \quad \text{as} \quad n \to \infty
+\end{equation}
+
+for each \textbf{fixed} $x$. While the asymptotic expansion of a function $S_n (x) \sim f(x)$ implies that as $x\to x_0$, for each \textbf{fixed} $n$. Then, an important property of asymptotic representation is their \textbf{uniqueness}. If 
+\begin{equation}
+        f(x) \sim a_1 \phi_1(x) + a_2 \phi_2(x) + \cdots, \quad x\to x_0
+    \end{equation}
+
+    Then the coefficients $\{a_j\}$ are uniquely determined. This means that there \textbf{cannot} be two different sets of coefficients for these basis functions $\{\phi_j(x)\}$ such that both series are asymptotic to the same $f(x)$. The coefficients are uniquely determined as follows:
+
+\begin{align}
+    f(x) &\sim a_1  \phi_1 (x) , \quad \text{as} \quad x \to x_0  \\
+    \Rightarrow a_1 &= \lim_{x \to x_0} \frac{f(x)}{\phi_1 (x)}
+\end{align}
+
+Now to determine the second coefficient:
+\begin{align}
+    f(x) &\sim a_1  \phi_1 (x) + a_2  \phi_2 (x) , \quad \text{as} \quad x \to x_0  \\
+    \Rightarrow a_2 &= \lim_{x \to x_0} \frac{f(x) - a_1 \phi_1(x)}{\phi_2 (x)}
+\end{align}
+
+\begin{Remark}{Coefficients for Different Basis Functions}
+    If we used a different asymptotic sequence $\{\psi_j(x)\}$, this would result in a different set of coefficients. Ex. A convergent Taylor series as $x \to x_0$ is also asymptotic but not all asymptotic series is convergent. 
+
+\begin{equation}
+    \sum_{n=0}^{\infty} \frac{f^{(n)}(x)}{n!} (x-x_0)^n = f(x)
+\end{equation}
+
+is asymptotic to $f(x)$  as $x\to x_0$  as 
+\begin{equation}
+    1 >> (x- x_0) >> (x- x_0)^2 >> (x- x_0)^3 >> \cdots
+\end{equation}
+\end{Remark}
+
+ TST are terms that are much smaller than any non-negative power of $\epsilon$ as $\epsilon \to 0$, or of $\frac{1}{x}$ as $x\to \infty$. 
+ 
+\begin{Definition}{Transcendentally Small Terms (TST)}
+    $f(x)$  is TST if 
+    \begin{equation}
+        f(x) << \frac{1}{x^n} \quad  \text{as}  \quad x \to \infty
+    \end{equation}
+
+    for any $n \geq 0$.
+\end{Definition}
+
+More care has to be taken with TST because they can cause a kind of non-uniqueness.  Because of TST, infinitely many different functions can have the same asymptotic expansion. Ex. $e^{-x}$ is TST as $x \to \infty$. This implies that 
+
+\begin{equation}
+    \frac{e^{-x}}{\frac{1}{x^n}} = x^n e^{-x} \to 0
+\end{equation}
+Evidently, by iteratively using L'Hôpital's rule, it will reduce down to zero. Alternatively, observe
+\begin{equation}
+    \ln{x^n e^{-x}} = n\ln{x} -x
+\end{equation}
+as $x$ grows much faster than $\ln{x}$, the RHS expression tends to negative infinity. Hence, the log of this expression will tend to zero.  By using this fact, we are able to represent the exponential in terms of the asymptotic power series in $\frac{1}{x}$
+
+\begin{equation}
+    e^{-x} \sim a_0 + \frac{a_1}{x} + + \frac{a_2}{x^2} + + \frac{a_3}{x^3} + \cdots
+\end{equation}
+
+However, if were to to try and calculate these coefficients, it would produce
+
+\begin{equation}
+    e^{-x} \sim 0 + \frac{0}{x} + + \frac{0}{x^2} + + \frac{0}{x^3} + \cdots
+\end{equation}
+
+The remainder term is always $e^{-x}$ which is always asymptotically smaller than $\frac{1}{x^n}$, so this series is a valid asymptotic expansion, In other words, it says that $e^{-x}$ is asymptotically indistinguishable from the zero function. TST are generally invisible to an asymptotic power series, but it cannot assumed to be numerically small. This can cause numerical errors at finite $x$, if we approximate $f(x)$ with its asymptotic series and ignore subdominant terms. 
+
+\begin{Remark}{TST viewed in the Complex Plane}
+    The trouble caused by TST can be best understood by looking at the problem in the complex plane. Consider $e^{-z}$,  the function is not analytic at $z = \infty$ in the complex plane. It has a an "essential singularity".
+\end{Remark}
+
+\begin{Theorem}{Properties of Asymptotic Expansions}
+    Asymptotic expansions can be added, subtracted, multiplied, divided, integrated term by term but extra care needs to be taken when applying substitutions and taking derivatives
+    \begin{enumerate}
+        \item (Substitution) Suppose we have an $f(x) = e^{x^2}$ and $x(\epsilon) = \frac{1}{\epsilon} + \epsilon$. And we want to consider what happens as $\epsilon \to 0$.  The exact result is \begin{equation}
+            f(x(\epsilon)) = \exp{(\frac{1}{\epsilon^2} + 2 + \epsilon^2)} = e^{\frac{1}{\epsilon^2}}e^{2}e^{\epsilon^2}
+        \end{equation}
+        To get the dominating behaviour of this function near zero. We first notice that the first term $e^{\frac{1}{\epsilon^2}}$ has an essential singularity at $\epsilon = 0$ (so we would prefer to leave that term alone). The second term is just a constant. Then, we can take the Maclauren expansion of the third term 
+        \begin{equation}
+            \exp{(\frac{1}{\epsilon^2} + 2 + \epsilon^2)} = e^{\frac{1}{\epsilon^2}}e^{2} (1 + \epsilon^2 + \cdots)
+        \end{equation}
+        so we can conclude
+        \begin{equation}
+            f(x(\epsilon)) \sim e^{2}  e^{\frac{1}{\epsilon^2}}
+        \end{equation}
+        as $\epsilon \to 0$. However, if we naively extend this notion 
+        \begin{equation}
+            x(\epsilon) = \epsilon + \frac{1}{\epsilon} \sim \frac{1}{\epsilon}  \quad \text{as} \quad \epsilon  \to 0
+        \end{equation}
+        and \textbf{then} substitute, we would get 
+        \begin{equation}
+            f(x(\epsilon)) \sim e^{\frac{1}{\epsilon^2}}
+        \end{equation}
+        which is wrong. Hence, when working with exponential, it is required to keep higher order terms (not enough to keep asymptotically dominant terms only) in the exponent. 
+        \item (Differentiation) Consider the example $f(x) = x + \sin(x)$. We observe that $f(x) \sim x$ as $x\to \infty$. Notice that 
+        \begin{equation}
+            f^{'}(x) = 1 + \cos(x)
+        \end{equation}
+        but differentiating this asymptotic relationship $f(x)\sim x \Rightarrow f^{'}(x) = 1$ falsely predicts the derivative asymptotic relationship. This is caused by $\sin(x)$ having an essential singularity at infinity. When can we differentiate asymptotic relationship? These are govern by the \textbf{Tauberian Theorems}. 
+    \end{enumerate}
+\end{Theorem}
+
+\section{Lecture 3}
+
+This lecture will be about the asymptotic expansion of integrals. As a motivation, recall that many special functions have integral representations. Ex. Bessel functions, which are commonly used in problems with circular cylindrical symmetry.
+
+\begin{equation}
+    J_0(x) = \frac{1}{\pi} \int_{0}^{\pi} \cos(x\sin(t)) dt
+\end{equation}
+
+Some special functions are known as the Error function
+
+\begin{equation}
+    erf(x) = \frac{2}{\sqrt(\pi)} \int_{0}^{x} e^{-t^2} dt
+\end{equation}
+
+The generalisation of the factorial is known as the Gamma function
+
+\begin{equation}
+    \Gamma(x) = \int_{0}^{\infty} t^{x-1}e^{-t} dt, \quad \Gamma (n) = (n-1)!
+\end{equation}
+
+Often, when solving linear ODEs or PDEs with transform methods (Laplace or Fourier transform). These express the solution as an inverse transform. Asymptotic tell us the long-time (t>> 1) or far-field (x>>1) behaviour of solutions; these are useful when we can't solve the integral in closed form. To begin, we consider the example
+
+\begin{equation}
+    I(x) = \int_{x}^{\infty} e^{-t^4} dt
+\end{equation}
+
+and find the small-x and large-x expansions. To get the small-x expansion, we check the Maclauren expansion for 
+
+\begin{equation}
+    e^{-t^4} = 1-t^4 +  \frac{t^8}{2!} - \cdots
+\end{equation}
+
+Trying to integrate the RHS would produce too many divergent integrals. Instead, since x is small, we can consider the area under the whole curve from 0 to infinity. And subtract the smaller area under the curve from 0 to some small finite x. 
+
+\begin{equation}
+    I(x) = \int_{0}^{\infty} e^{-t^4} dt - \int_{0}^{x} e^{-t^4} dt
+\end{equation}
+
+To evaluate the first integral, take the substitution $\tau = t^4 \Rightarrow t = \tau^{\frac{1}{4}}$.
+We can then show that the left integral evaluates to $\frac{1}{4} \Gamma (\frac{1}{4}) \approx 0.9064...$. To evaluate the second integral, we can use the Maclauren expansion
+
+\begin{equation}
+     \int_{0}^{x} e^{-t^4} dt =  \int_{0}^{x} 1 -t^4 + \frac{t^8}{2} \cdots dt = x - \frac{x^5}{5} + \frac{x^9}{18} - \cdots
+\end{equation}
+
+For small x, we get 
+\begin{equation}
+    I(x) = \frac{1}{4} \Gamma (\frac{1}{4})  - (x - \frac{x^5}{5} +\frac{x^9}{18} - \cdots )
+\end{equation}
+
+This approximation is convergent but not very useful, because it takes too many terms to converge for any $x > 1$. For large x, we will be integrating by parts; write the integrand using the differential 
+\begin{equation}
+    d(e^{-t^4}) = e^{-t^4} d(-t^4) = e^{-t^4}(-4t^3) dt
+\end{equation}
+
+Using the identity
+\begin{equation}
+    \frac{1}{4t^3} d(e^{-t^4}) = e^{-t^4} dt
+\end{equation}
+
+The original integral can simply be rewritten to have a boundary from x to a very large number (ie infinity), meaning that we consider $x >> 1$. To evaluate the integral, we will use integration by parts
+
+\begin{align}
+    I(x) = \int_{x}^{\infty}  \frac{1}{4t^3} d(e^{-t^4}) &=  [\frac{1}{4t^3} e^{-t^4} ]_{x}^{\infty}  - \int_{x}^{\infty} e^{-t^4}du \\-4
+     &=[\frac{1}{4t^3} e^{-t^4} ]_{x}^{\infty}  - \int_{x}^{\infty} e^{-t^4} \frac{3}{4} t^{-4} dt \\
+     &= \frac{1}{4x^3} e^{-x^4} + R(x)\\
+     &\Leftarrow R(x) =  - \int_{x}^{\infty} e^{-t^4} \frac{3}{4} t^{-4} dt
+\end{align}
+
+Here we have written $I(x)$ as two components; the left exponential is taken to be the main component, while we 'hope' that the second remainder term is asymptotically small. The reason we expect $R(x) << I(x)$ and  $R(x) << \frac{1}{4x^3} e^{-x^4}$ is that the $\frac{1}{t^4}$ factor term in the integrand and the fact that $t \geq x >> 1$.  To prove this, we can show $R(x) <<  \frac{1}{4x^3} e^{-x^4}$
+
+\begin{align}
+    |R(x)|= \frac{3}{4} |\int_{x}^{\infty} \frac{1}{t^4} e^{-t^4} dt| &= \frac{3}{4} \int_{x}^{\infty} \frac{1}{t^4} \frac{1}{4t^3}d(e^{-t^4}) \\
+    &\leq \frac{3}{16x^7} \int_{t=x}^{t=\infty} d(e^{-t^4}) \quad \because x^7 < t^4 \in [x,\infty) 
+\end{align}
+
+Hence,
+\begin{equation}
+    |R(x)| < |[\frac{3}{16x^7} e^{-t^4} ]_{x}^{\infty}| = \frac{3}{16x^7} e^{-x^4}
+\end{equation} 
+
+Qualitatively, where a Taylor series expansion gives a very good approximation of a function at \textit{small} x, the asymptotic expansion is a method to approximate a function at \textit{large} values of x. 
+
+
+\begin{Remark}{General Procedure for Integration by parts in Asymptotic Expansions}
+    IBP is a common technique when dealing with integrals of the form known as "Laplacian" Integrals. These are integrals of the form
+    \begin{equation}
+        I(x) = \int_{a}^{b} f(x) e^{x\phi(t)} dt, \quad x \to \infty
+    \end{equation}
+    The strategy is to put the exponent inside the differential
+    \begin{align}
+         I(x) &=  \int_{a}^{t=b} \cdots \frac{f(t)}{x\phi^{\prime}(t)} d(e^{x\phi(t)}) \\
+         &= [\frac{1}{x} \frac{f(t)}{\phi^{\prime}(t)} e^{x\phi(x)} ]_{t=a}^{t=b} - \frac{1}{x} \int_{a}^{t=b} \frac{d}{dt} (\frac{f}{\phi^\prime}) e^{x\phi(x)} dt
+    \end{align}
+    assuming that $\phi^{\prime}(t) \neq 0 \in [a,b]$. This results in the asymptotic approximation
+
+    \begin{equation}
+        I(x) \sim \frac{1}{x} [\frac{f(b) e^{x\phi(x)}}{\phi^\prime(b)} - \frac{f(a)e^{x\phi(a)}}{\phi^\prime(a)}]
+    \end{equation}
+
+    Usually one of the terms on the RHS will dominate as $x \to \infty$.  We also assume neither $f(a), f(b)$ are both non-zero. This method generates integer powers of $\frac{1}{x}$; however it will fail for problems involving fractional powers of x, $\ln(x)$. or if, $\frac{d}{dt} (\frac{f}{\phi^\prime}) \to \infty \in [a,b]$.  
+\end{Remark}
+
+
+\section{Lecture 4}
+Another method for estimating integrals asymptotically is known as \textbf{Laplace's Method}. This is a method used to approximate "sharply-peaked" integrands. We consider an example
+
+\begin{equation}
+    I(x) = \int_{10}^{10} e^{-xt^2} dt
+\end{equation}
+
+\begin{Remark}{On "sharply-peaked" integrands} 
+    
+    % \begin{figure}
+    %     \centering
+    %     \includegraphics[width=0.5\linewidth]{sharpe.jpeg}
+    % \end{figure}
+\end{Remark}
+
+This is the form of integrals known as Laplacian integral. This lecture 3, this style of integral was analysed via integration by parts. We also considered the fact that IBP breaks down when $\phi^\prime(t) = 0$ for $t\in[a,b]$. We can consider a \textit{naive} approximation where $|t| >> \frac{1}{\sqrt(t)}$ (tails) contribute exponentially small terms (TST) - where these terms will not affect the asymptotic expansion as they are subdominant to $I(x)$. Hence, we can view the original integral as a decomposition of 
+
+\begin{align}
+    I(x) &= \int_{10}^{10} e^{-xt^2} dt \\
+    &= \int_{-\infty}^{\infty} e^{-xt^2} dt+ \text{TST} \\
+    &\sim \sqrt{\frac{\pi}{x}} = o(\frac{1}{\sqrt{x}}), \quad x \to \infty
+\end{align}
+
+How do we \textbf{really} know that these remainder terms are TST? To check, observe that the integral
+
+\begin{equation}
+    \int_{10}^{10} \cdots = \int_{-\infty}^{\infty} \cdots - 2 \int_{10}^{\infty} e^{-xt^2} dt
+\end{equation}
+
+We want an upper bound on the second RHS term. While we don't know how to evaluate this integral exactly (assuming we don't know the error function!), then we observe that $e^{-xt^2} \leq e^{-10xt}$ monotonically fro $[10,\infty)$. Hence
+
+\begin{equation}
+    \int_{10}^{\infty} e^{-xt^2} dt < \int_{10}^{\infty} e^{-10xt} dt = [\frac{e^{-10xt}}{10x}]_{t=10}^{\infty} < \frac{e^{-100x}}{10x} << O(\frac{1}{\sqrt(x)})
+\end{equation}
+
+Ex 2. On a more non-trivial example
+
+\begin{align}
+    I(x) = \int_{-\infty}^{\infty} e^{-x\cosh{t}} dt 
+\end{align}
+
+First, we consider the leading order approximation, its ok to approximate $\cosh{t} \sim 1 + \frac{t^2}{2}$ in the neighborhood as $t\to 0$. When $t$ is large, this approximatio is not so good, but \textit{it doesn't matter} since the integrand is exponentially tiny at large $x$ and contributes only TST. We will focus on the $\epsilon$ neighborhood around $t = 0$, then consider what happens when $\epsilon \to \infty$. This is a valid asymptotic approximation because the tail error are TST. This is seen as
+
+\begin{align}
+    I(x) &\sim \int_{-\epsilon}^{\epsilon} e^{-x(1+ \frac{1}{2}t^2)} dt\\
+    &\sim e^{-x}\int_{-\infty}^{\infty} e^{-x\frac{1}{2}t^2}dt\\
+    &\sim \sqrt{\frac{2\pi}{x}}e^{-x}
+\end{align}
+
+To get the higher-order terms, we return to the technique of replacing cosh with its Maclauren approximation. This motivates a more sophisticated change of variable $\cosh{(t)} = 1+ \tau^2$ (by definition). Then, convert the expression to a $\tau$ integral where $\sinh(t) dt = 2\tau d\tau$ and $dt = \frac{2\tau d\tau}{\sqrt{\cosh^2{(t)} - 1}} =\frac{2\tau d\tau}{\sqrt{(1+\tau^2)^2 - 1}} = \frac{\sqrt{2} d\tau}{\sqrt{1 + \frac{\tau^2}{2}}}$. We have converted the integral to
+
+\begin{align}
+    I(x) &=  \int_{-\infty}^{\infty} e^{-x\cosh{(t)}}dt \\
+    &= \int_{-\infty}^{\infty} e^{-x(1+\tau^2)} \frac{\sqrt{2}}{\sqrt{1+\frac{1}{2}\tau^2}}  d\tau
+\end{align}
+
+We consider what happens when $x\to \infty$? We know that $e^{-x\tau^2}$ gets sharply peaked about $\tau=0$. We can then write the Maclauren series for $(1+0.5 \tau^2)^{-\frac{1}{2}}$, acknowledging that this converges iff $|\frac{1}{2} \tau^2|< 1$, however the fact that it not convergent out that region is not important because it only contributes TST. We can then make the substiution
+
+\begin{equation}
+    I(x) \sim \sqrt{2} e^{-x} \int_{-\infty}^{\infty} e^{-x\tau^2} (1 -\frac{\tau^2}{4} + \frac{3\tau^4}{32} - \cdots) d\tau \sim \frac{\sqrt{2\pi} e^{-x}}{\sqrt{x}} [1 - \frac{1}{8x} + \frac{9}{128x^2} - \cdots]
+\end{equation}
+
+\begin{Remark}{On the validity of this expansion}
+    Expanding $(1+ \frac{1}{2}\tau^2)^{-\frac{1}{2}}$ is valid because it converges for $|\tau| < \sqrt{2}$. This is because while the expansion diverges, it does no harm because each resulting integral contributes only TST in comparison into the main term. These steps could be rigoursly proved using "Watson's Lemma". 
+\end{Remark}
+
+Similarly, we can use these ideas on Laplacian integrals. The most pertinant example is a classic derivation to obtain sterling's approximation to the Gamma function. However, the integrand of the Gamma function
+
+\begin{equation}
+    \Gamma(x+1) = \int_{0}^{\infty} t^x e^{-t} dt
+\end{equation}
+
+does not have an obvious "sharp" peak in the boundary. There are some clever tricks needed! First, we prefer to work with exponentials involving $e$, so we would like to replace  $ t^x = e^{x\ln(t)}$
+
+\begin{equation}
+   \Gamma(x+1) = \int_{0}^{\infty} e^{x\ln(t)} e^{-t} dt
+\end{equation}
+
+When using Laplace's method, we are thinking about the neighbourhood of the maximum. The maximum of this integrand occurs where $x\ln{(t)}$ is maximised, namely, where $d(x\ln{(t) - t}) = 0 \Rightarrow \frac{x}{t} - 1 = 0 \Rightarrow t =x$. This is what is known a a movable max or a "moving max", where the maximum of this function  is dependent on $x$. The second trick, is commonly used when dealing with moving variables is to set a moving coordinate system. Define a new coordinate system where $s = \frac{t}{x}$, now max at $s = 1 \forall x > 0$. Then
+
+\begin{align}
+    \Gamma(x+1) &= \int_{0}^{\infty} e^{x\ln(sx)} e^{-sx} x dx \\
+    &= x^{x+1} \int_{0}^{\infty} e^{x(\ln{(s) -s)}} ds
+\end{align}
+
+ The third trick is to expand around the maximum using the Taylor approximation $\ln{(s)} - s \sim - [1 + \frac{(1-s)^2}{2} + \cdots]$. This is valid because $e^{x(ln{(s)} - s )}$ gets narrower as $x\to \infty$ with width $O(\frac{1}{\sqrt{x}})$. So
+
+ \begin{align}
+     x^{x+1}\int_{0}^{\infty} e^{x(\ln{(s) -s)}} ds &\sim x^{x+1}\int_{0}^{\infty} e^{-x(1 + \frac{(1-s)^2}{2})} ds \\ &\sim  x^{x+1} e^{-x} \int_{0}^{\infty} e^{-x(\frac{(1-s)^2}{2})} ds
+ \end{align}
+
+ We cannot evaluate this integral conveniently, but we can add the TST and change the boundary to $(-\infty, \infty)$ to produce the one-term Stirling's formula
+
+ \begin{equation}
+     \sim x^{x+1} e^{-x} \sqrt{\frac{2\pi}{x}}
+ \end{equation}
+
+We can further add terms by adding the exact same substitution trick $s - \ln{(s)} = 1 +\tau^2$ 
+
+WIP
+
+\section{Lecture 5}
+
+The method of stationary phase is a technique used to approximate integrands that are rapidly oscillating. Intuitively, a rapidly oscillating integrand has a lot of cancellation, but if it slows down, then the integral is dominated by that "stationary" region. First, some preliminaries are required. Ex. When viewing a plot of this integrand, we inspect that as $\omega\to \infty$ the integral approaches zero. Physically, $\omega$ sets the period of the oscillation. To the extend that the waves don't cancel out their oscillations, then they will make an error of the order of the period $\frac{1}{\omega}$. 
+
+\begin{align}
+    I(\omega) &= \int_{a}^{b} \cos{(\omega t)} dt \\
+    &= \frac{1}{\omega} [\sin{(\omega t)}]_{t=a}^{t=b}\\
+    &= \frac{1}{\omega} (\sin{(\omega b)}-\sin{(\omega a)}) \\
+    &= O(\frac{1}{\omega}), \quad \omega \to \infty
+\end{align}
+
+ Ex. Suppose instead of having a constant amplitude, we have an amplitude modulated by some slowly varying smooth function $f(t)$. That defines an amplitude that changes slowly in comparison to the oscillation. The resulting integral
+
+ \begin{align}
+     I(\omega) =  \int_{a}^{b} f(t)\cos{(\omega t)} dt 
+ \end{align}
+
+ will have the same asymptotic behaviour as $\omega \to \infty$. Again, we expect $I(\omega) = O(\frac{1}{\omega})$ as $\omega \to \infty$ because of oscillatory cancellation. To confirm this, integrate by parts:
+
+ \begin{align}
+     I(\omega) &= \int_{a}^{b} \frac{d}{dt} (\frac{1}{\omega} \sin{(\omega t)}) f(t) dt \\
+     &=  \frac{1}{\omega} [\sin{(\omega t)}f(t)]_{t=a}^{t=b} -  \frac{1}{\omega} \int_{a}^{b} f^{\prime}(t) \sin{(\omega t)} dt
+ \end{align}
+
+ assuming that $f^{\prime}$ is well-behaved and $f(a),f(b)$ both finite, we expect the left boundary term to be the dominant contribution and the right integral approaches zero as $\omega \to \infty$. We then expect
+
+ \begin{equation}
+     I = O(\frac{1}{\omega}) + o(\frac{1}{\omega})
+ \end{equation}
+
+To prove this more rigorously, we will use the Riemann-Lebesgue lemma.
+
+\begin{Theorem}{Riemann-Lebesgue Lemma}
+If 
+\begin{equation}
+    \int_{a}^{b} |f(t)| dt 
+\end{equation}
+ exists $\neq \infty$ and is absolutely integrable, then 
+\begin{equation}
+    \int_{a}^{b} |f(t)|e^{i\omega t} dt \to 0, \quad \text{as} \quad \omega \to \infty
+\end{equation}
+Moreover, if $f^\prime$ is \textbf{finite} on $[a,b]$ then
+\begin{equation}
+    \int_{a}^{b} |f(t)|e^{i\omega t} dt = O(\frac{1}{\omega})
+\end{equation}
+\end{Theorem}
+
+Ex. We can further generalises this to include some function $\psi(t)$ in the exponent. Alongside the usual notion that $x\to \infty $ (rathern than the earlier $\omega$ notation) and that $\psi(t)$ generalises the earlier $t$. 
+
+\begin{equation}
+    I(x) = \int_{a}^{b} f(t) e^{ix\psi(t)} d
+\end{equation}
+
+We can then apply the same integration by parts steps
+
+\begin{align}
+    I(x) &= \int_{a}^{b} f(t) \frac{d}{dt} (e^{ix\psi(t)})\frac{1}{ix\psi^\prime (t)} dt \\
+    &= [\frac{f(x)e^{ix\psi(t)}}{ix\psi^\prime (t)}]_{t=a}^{t=b} - \frac{1}{ix} \int_{a}^{b} \frac{d}{dt}(\frac{f}{\psi^\prime}) e^{ix\psi(t)} dt
+\end{align}
+
+By an approximation of the (generalised) Riemann-Lebesgue Lemma, we observe that the first term on the RHS is $O(\frac{1}{x})$ and the second term is $o(\frac{1}{x})$. The conditions for this to be true is
+
+\begin{enumerate}
+    \item We require $\frac{f}{\psi^\prime}$ is smooth  on $[a.b]$ and nonzero on both endpoints. 
+    \item We also require $\psi$ be continuously differentiable on $[a.b]$ and not constant on any subinterval. 
+\end{enumerate}
+
+Now we can consider: What if $\psi^\prime = 0$ somewhere on the interval? The points where $\psi^\prime(t) = 0$ are the points of stationary phase. Here $\psi(t)$ is often called the phase of $e^{ix\psi(t)}$\footnote{Technically, $x\psi(t)$ should be called the phase. Often, this distinction is not made.}. The major contribution to the integrals come from such points \footnote{Assuming that $f \neq 0$ at those points.}. Why? Because the frequency of the oscillations slows down and approaches zero near the stationary phase. At such a point, the integrand loses any kind of oscillatory cancellations. To see this clearly, expand the phase function in the neighbourhood about some arbitrary point
+
+\begin{align}
+    \psi(t) &= \psi(t_0) + (t-t_0 )\psi^\prime(t_0) + \frac{(t-t_0)^2}{2} \psi^{\prime \prime} (t_0) + \cdots \\
+    \Longrightarrow e^{ix\psi(t)} &= e^{ix[\psi(t_0) + (t-t_0 )\psi^\prime(t_0) + \cdots]}
+\end{align}
+
+Here $\psi^\prime(t_))$ is the local oscillation frequency at $t_0$. Additionally, it can be shown that if $\psi^\prime(c) = 0$ but $\psi^{\prime\prime}(x) \neq 0$ then $I = O(\frac{1}{\sqrt{x}})$ as $x\tp \infty$ (instead of $O(\frac{1}{x})$. However, if $\psi^\prime(c) = 0$ \textbf{and} $\psi^{\prime\prime}(x) = 0$, but $\psi^{\prime\prime\prime}(x) \neq 0$, it produces $I = O(x^{-\frac{1}{3}})$. Ex. Consider the Bessel function $J_0(x)$ as $x \to \infty$. The integral representation for $J_0(x)$ is
+
+\begin{align}
+    J_0 (x) = \frac{1}{\pi} \int_{0}^{\pi} \cos{(x\sin{(t)})} dt
+\end{align}
+
+As $x\to \infty$, what is $J_0(x)$ asymptotic to? Observe that
+
+\begin{align}
+     J_0 (x)  = \Re{[\frac{1}{\pi} \int_{0}^{\pi} e^{ix\sin{(t)}} dt]}  
+\end{align}
+
+Notice that $\psi(t) = \sin{(t)} \Rightarrow \psi^\prime (t) = \cos{(t)} = 0 $ at $t=\frac{\pi}{2}$, in the middle of $[0,\pi]$. The Taylor expansion of $\sin{(t)}$ about $t= \frac{\pi}{2}$ produces 
+
+\begin{align}
+    \sin{(t)} &= \sin{(\frac{\pi}{2})} + (\cos{(\frac{\pi}{2})})(t-\frac{\pi}{2}) + \cdots \\
+    \Rightarrow \frac{1}{\pi} \int_{0}^{\pi} e^{ix\sin{(t)}} dt &\sim \frac{1}{\pi} \int_{\frac{\pi}{2} - \epsilon}^{\frac{\pi}{2} + \epsilon} e^{-\frac{ix}{2} [t-\frac{\pi}{2}]^2} dt
+\end{align}
+
+We make the substitution $s = \sqrt{\frac{x}{2}} (t-\frac{\pi}{2})$, we can show that the following result takes the form of the class of \textbf{Fresnel integrals}
+
+\begin{Remark}{Fresnal Integrals}
+    \begin{align}
+        \int_{0}^{\infty} \cos{(s^2)} ds =\int_{0}^{\infty} \sin{(s^2)} ds= \frac{1}{2}\sqrt{\frac{\pi}{2}} 
+    \end{align}
+\end{Remark}
+
+\begin{align}
+    &\sim \sqrt{\frac{2}{x}} \frac{1}{\pi} e^{ix} \int_{-\infty}^{\infty} e^{-is^2} ds\\
+    &=  \sqrt{\frac{2}{x}} \frac{2}{\pi} e^{ix} \int_{0}^{\infty} e^{-is^2} ds
+\end{align}
+
+has solution 
+
+\begin{align}
+    \sim \sqrt{\frac{2}{\pi x}}e^{i(x-\frac{\pi}{4})}
+\end{align}
+
+Taking the real part results in the approximation
+
+\begin{equation}
+    J_0(x) \sim \sqrt{\frac{2}{\pi x}} \cos{(x-\frac{\pi}{4})}, 
+    \quad x\to \infty
+\end{equation}
+
+An application of complex analysis could also be used to  the integrand. A convenient contour involves a right angled triangle with one vertex at the origin, a straight line on the real-axis to some $R$, then straight down. A $y=-x$ line is drawn straight from the origin until it connects the vertical line. The connecting point will be $iR$ on the imaginary axis. $I_1 + I_2 = I_3$ because $e^{iz^2}$ is analytic everywhere. By Cauchy's theorem, these integrals are equal
+\begin{equation}
+    I_1 = \lim_{R\to \infty} \int_{\gamma_1}^{} e^{-is^2} ds  
+\end{equation}
+
+We can similarly show that $I_2 \tp 0$ as $R \to \infty$. And $I_3$ can be evaluated using a Gaussian integral. 
+
+\begin{align}
+    \int_{\gamma_3} e^{iz^2} dz \Rightarrow \int_{0}^{\infty} e^{-i(re^{-i\frac{\pi}{4}})^2} dr e^{-i\frac{\pi}{4}} &= e^{-i\frac{\pi}{4}} \int_0^{\infty} e^{-ir^2(e^{-i\frac{\pi}{2}})} dr \\
+    &= e^{-i\frac{\pi}{4}} \int_{\infty}^{0} e^{-r^2} dr= e^{-i\frac{\pi}{4}} \frac{\sqrt{\pi}}{2}
+\end{align}
+
+Additionally, we want to show $I_2 \to 0$ as $R \to \infty$
+
+\begin{align}
+    I_2 = \int{\gamma_2} e^{-iz^2}  dz = \int_{0}^{\infty} e^{-i(R^2 - y^2 -2iRy)} (-idy)
+\end{align}
+
+We also want to sound the bounds of $I_2$ to show that it can arbitrarily small. A standard trick in complex analysis that a method of estimating the magnitude of an integral is using the triangle inequality. Rather than taking the magnitude of the integral, we consider the integral of the magnitude 
+
+\begin{align}
+    |I_2| \leq \int_{0}^{\infty} |e^{-i(R^2-y^2)}| |e^{-2Ry}|dy \leq \int_{0}^{\infty}|e^{-2Ry}|dy = [\frac{e^{-2Ry}}{-2R}]_{0}^{\infty} \to 0, \quad R \to \infty
+\end{align}
+
+\section{Lecture 6}
+
+The method of steepest descent is a generalisation of both Laplace's method and stationary phase. \textbf{Recall}:  Laplace's method is used to approximate integrals with a real function $\phi$ in the exponent. In particular, these are used for integrands which are sharply peaked in the region of integration
+
+\begin{equation}
+    \int_{a}^{b} h(t) e^{x\phi(t)} dt
+\end{equation}
+
+This method gives a whole asymptotic expansion with TST errors. However, it requires $\phi$ to be real. In contrast, the method of stationary phase takes an exponent is that purely imaginary
+
+\begin{equation}
+    \int_{a}^{b} h(t) e^{ix\psi(t)} dt
+\end{equation}
+
+where instead of looking for bell-shaped behaviour, it looks at rapid oscillations. Where the dominant contribution to the integral comes from the neighbourhood around the stationary phase. This method only gives the leading term, often of order $\frac{1}{\sqrt{x}}$ with errors on the orders of $O(\frac{1}{x})$. 
+
+\begin{Definition}{Steepest Descent}
+    Steepest descent is a generalisation of Laplace's method and the method of stationary phase by considering integrals of the form
+    \begin{equation}
+        I(x) = \int_{a}^{b} h(t) e^{x\rho(t)} dt, \quad x \to \infty
+    \end{equation}
+    where $h(t)$ and $\rho(t) = \phi(t) + i\psi(t)$ are analytic functions of $t\in \mathbb{C}$. The method regards $I(x)$ as a contour integral in the complex $t$-plane, with $t=u+iv$. The method deforms the intergral bounds from the real axis into a new contour $C$ on which the imaginary part of $\rho$ is a constant on thew new contour $Im(\rho(t))) = \psi$ \footnote{This may not be possible to achieve in every problem, the workaround is to have $\psi$ be a constant on piecewise sections of the contour.}. Then $I(t)$ is transformed into the integral
+
+    \begin{align}
+        I(t) &= \int_C h(t) e^{x\phi(t)} e^{ix\psi(t)} dt \\
+        &=e^{x\phi} \int_C h(t)  e^{ix\psi(t)} dt
+    \end{align}
+
+    Since $\psi$ is a constant, the phase is now completely stationary and the exponent can be then pulled out of the integral. Laplace's method can then be applied as $x \to \infty$ since $e^{x\phi}$ becomes sharply peaed about maximum of $\phi$.
+
+\end{Definition}
+
+
+Why is this called the method of deepest descent? Because choosing a method of constant imaginary part and finding the direction of steepest descent is actually doing the same thing. This is because $\phi$ changes most rapidly along curves of constant $\psi$. Ex. Suppose $\rho(t) = t^2$. Then 
+
+\begin{equation}
+    \rho = (u + iv)^2 = u^2 - v^2 + i(2uv)
+\end{equation}
+
+So here $\phi = u^2 -v^2$, $\psi = 2uv$. To think about when $\phi$ descents most rapidly, consider when $\psi$ does not descent as all. This would be contours of $\psi$ where $\psi$ is constant. In this case, it would produce a hyperbola 
+
+\begin{equation}
+    u = \frac{c}{2v}
+\end{equation}
+\newline
+[drawing of level sets]
+\newline
+
+To move in the direction of steepest descent, it would always be moving in the direction orthogonal to the contour line. Notice that the arc moving though these level sets of hyperbolas also form of a hyperbola. It's a known fact that these families of hyperbolas intersect at right angles (family of orthogonal curves). In this example, the curves of constant $\psi$ produces the path of steepest descent down the function $\phi$, this is a general fact about analytic functions. \footnote{To see a proof that this works for any analytic function, see ...} 
+
+Ex. 
+
+\begin{equation}
+    I(x) = \int_0^{1} e^{ixt^2} dt, \text{as} x \to \infty
+\end{equation}
+
+An application of the method of stationary phase would produce an asymptotic relation
+
+\begin{equation}
+    I(x) \sim \frac{1}{2} \sqrt{\frac{\pi}{x}} e^{i\frac{\pi}{4}} + O(\frac{1}{x})
+\end{equation}
+
+But the method doesn't not give you the next term. By instead applying the method of steepest descent, work in the complex plane $t = u+ iv$ where $t^2 = u^2-v^2 +i(2uv)$ then
+
+\begin{align}
+    I(x) &= \int_0^{1} e^{ix(u+iv)^2} dt, \text{as} x \to \infty \\
+    &=  \int_0^{1} e^{ -2xuv + ix(u^2 -v^2)} dt
+\end{align}
+
+Then, we want to pick a new contour $C$ in the t-plane that joins the endpoints $0$ to $1$ such that $u^2-v^2$ is constant (or at least piecewise constant on some piecewise defined contour). Notice at the endpoints $\psi = 0$ at $(0,0)$ and $\psi = 1$ at $(1,0)$. Therefore, there is no way to join the contour with a constant $\psi$ since the value is 0 at one endpoint and 1 and another, thus a piecewise contour is required. At $(0,0) \Rightarrow \psi = 0$ so to have $\psi$ as a constant it has to be 0. Therefore 
+
+\begin{equation}
+    \psi = 0 = u^2 -v^2 \Rightarrow u = \pm v
+\end{equation}
+[drawing of contour]
+\newline
+At the other endpoint, $\psi = 1$ leads to $\psi = 1 =u^2 + v^2$, which has solutions $u=1$ and $v=0$. Taking $\psi$ to be a constant produces
+
+\begin{equation}
+    \psi = 1 \Rightarrow v = \sqrt{u^2-1}
+\end{equation}
+
+[drawing diagram]
+\newline
+We want  a bridge to connect the two sections
+[diagram]
+\newline
+Notice that the phase is non-stationary on the horizontal bridge in [image], but we will come to see that it does not matter as we take the limit $V \to \infty$. The resulting contribution to $V$ would approach 0. The key in  understanding why the specific contour is chosen, is to observe how $\phi$ behave on these individual pieces. On $u =v, \phi = -2uv = -2v^2$. This has the desirable property that $\phi$ decreases from $\phi = 0$ to $\phi = -\infty$ as $v$ goes from $0 \to \infty$. This is much more convenient for Laplace's method because the max occurs at $u=0$ whereas on $u=-v$ then $\phi$ increases  from 0 to $\infty$, then the max occurs at $t =\infty$. We want $\phi$ to have max at some finite value in the t-plane. 
+
+\newline 
+Similarly, on the hyperbola $u = \sqrt{1+v^2}$, then $\phi = -2uv = -2v\sqrt{1+v^2} \quad  (0\leq v < \infty)$. This can be seen in [diagram] because $\phi$ takes a maximum ($\phi=0$)at $u=1, v=0$  and decreases to $-\infty$ as $v \to \infty$. 
+
+On the bridge $C_2$, we don't have $\psi$ as a constant. However, it does not matter since the integral $\int_{C_2} e^{-xt^2} dt \to 0$ as $V to \infty$. A trianngle inequality argument can be used to show this
+
+\begin{align}
+    \int_{C_2} e^{-xt^2} dt = |\int_{C_2} e^{-2xuv + ix(u^2-v^2)} dt| &\leq  \int_{C_2} e^{-2xuv)} dt \\
+    &= \int_{u_1}^{u_2} e^{-2xVu} du = \frac{e^{-2xVu_1}- e^{-2xVu_2}}{2xV} \to 0, \quad V \to \infty
+\end{align}
+
+ Hence, we can show that we can ignore $C_2$. Thus, as $V \to \infty$
+
+ \begin{equation}
+     I(x) = \int_{C_1} e^{-2xuv + ix(u^2 - v^2)}dt+ \int_{C_2}e^{-2xuv + ix(u^2 - v^2)} dt
+ \end{equation}
+
+ On $C_1$, $u=v$ so $dt = d(v+iv) = (i+1) dv $ and
+
+ \begin{equation}
+     \int_{C_1} e^{-2xuv + ix(u^2 - v^2)}dt = \int_{0}^{\infty} e^{-2xv^2}(1+i) dv 
+ \end{equation}
+We have an exact Gaussian integral with known solution
+\begin{align}
+    = (1+i) \frac{1}{2} \sqrt{\frac{\pi}{2x}} = \frac{1}{2}e^{i\frac{\pi}{4}} \sqrt{\frac{\pi}{x}}
+\end{align}
+which is exactly the same result from the method of stationary phase. Now, we are able to get more terms as we consider the result from the other endpoint. The direct approach to estimating the integral on the contour $C_3$ is to use $v$ as the integration variation. On $C_3$, $u^2 - v^2=1$ so $u = \sqrt{1+v^2}$ 
+
+\begin{align}
+    \int_{C_2}e^{-2xuv + ix(u^2 - v^2)} dt &= \int_{C_3} e^{-2xv\sqrt{1+v^2}} e^{ix} dt \\
+    &=\int_{C_3}  e^{ix} e^{-2xv\sqrt{1+v^2}} dt 
+\end{align}
+
+Since $dt = du + i dv$, then by using $u = \sqrt{1+v^2}$ on $C_3$, we can make the substitution $dt = \frac{v}{\sqrt{1+v^2}}dv + idv$. Then, swapping the integration variable to be $v$ produces
+
+\begin{align}
+    \int_{C_3}  e^{ix} e^{-2xv\sqrt{1+v^2}} dt &= e^{ix} \int_{v=\infty}^{v=0} e^{-2xv\sqrt{1+v^2}} (\frac{v}{\sqrt{1+v^2}}+i) dv
+\end{align}
+
+Now observe that the exponent term now takes a maximum at $v=0$ at the endpoint, and as $x \to \infty$ this expression becomes sharply peaked around the max. This integral can then be approximated used Laplace's method. Notice that the maximum of $e^{x\phi} =  e^{-2xv\sqrt{1+v^2}}$ on $v \in [0,\infty)$ occurs at $v=0$. Thus, to a leading order, 
+
+\begin{align}
+    e^{ix} \int_{v=\infty}^{v=0} e^{-2xv\sqrt{1+v^2}} (\frac{v}{\sqrt{1+v^2}}+i) dv &\sim e^{ix} \int_{\infty}^{0} e^{-2xv} (1 + \cdots) [i + \cdots] dv \\
+    &\sim e^{ix} (\frac{-i}{2x})
+\end{align}
+
+which is of order $O(\frac{1}{x})$ as expected. There exist a shortcut to this method, which is to only care about the infinitesimal neighbourhood of the maximum. Therefore, instead of using the exact hyperbola, we may instead use a tangent line of the hyperbola at the endpoint. We can just approximate the curve $C_3$ by its tangent point at the endpoint $t=1$ because the remaining terms only contribute TST.  Hence, let $t = 1 + iv$ for the region $0 \leq V \leq \epsilon$ and see that the integral simplifies to
+
+\begin{align}
+    \int_{c_3} e^{ixt^2} dt = - \int_{0}^{\epsilon} e^{ix (1+iv)^2} i dv &\sim -ie^{ix} \int_{0}^{\infty} e^{-2xv} e^{-xv^2} dv \\
+    &=  -ie^{ix} \int_{0}^{\infty} e^{-2xv} (1-ixv^2 + \cdots) dv \\
+    &\sim \frac{-ie^{ix}}{2x} [1- \frac{i}{2x} + \cdots ]
+\end{align}
+
+\section{Lecture 7}
+
+The method of saddle points is a further extension of the method of steepest descent. We start by considering the general Laplace integral
+
+\begin{equation}
+    I(x) = \int_{a}^{b} h(t)e^{x\rho(t)} dt, \quad (x \to \infty)
+\end{equation}
+
+where $\rho(t) = \phi(t) + i \psi(t)$ is an analytic function of complex variable $t = u+iv$. In the previous lecture, we saw that keeping the phase stationary by restricting $\psi$ along constant contours. The Laplace integral will reduce to an integral that can be approximated by Laplace's method, where points of dominant $\phi$ make the dominant contribution to $I(x)$. In the last lecture, we found a solution for the case where the contour had an endpoint maximum. What to do if $\phi$ has an interior maximum along its constant $\psi$ contour?
+
+[diagram]\newline
+Suppose 
+\end{document}
