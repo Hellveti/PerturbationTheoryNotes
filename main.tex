@@ -187,7 +187,7 @@ The remainder term is always $e^{-x}$ which is always asymptotically smaller tha
         \item (Substitution) Suppose we have an $f(x) = e^{x^2}$ and $x(\epsilon) = \frac{1}{\epsilon} + \epsilon$. And we want to consider what happens as $\epsilon \to 0$.  The exact result is \begin{equation}
             f(x(\epsilon)) = \exp{(\frac{1}{\epsilon^2} + 2 + \epsilon^2)} = e^{\frac{1}{\epsilon^2}}e^{2}e^{\epsilon^2}
         \end{equation}
-        To get the dominating behaviour of this function near zero. We first notice that the first term $e^{\frac{1}{\epsilon^2}}$ has an essential singularity at $\epsilon = 0$ (so we would prefer to leave that term alone). The second term is just a constant. Then, we can take the Maclauren expansion of the third term 
+        To get the dominating behaviour of this function near zero. We first notice that the first term $e^{\frac{1}{\epsilon^2}}$ has an essential singularity at $\epsilon = 0$ (so we would prefer to leave that term alone). The second term is just a constant. Then, we can take the Maclaurin expansion of the third term 
         \begin{equation}
             \exp{(\frac{1}{\epsilon^2} + 2 + \epsilon^2)} = e^{\frac{1}{\epsilon^2}}e^{2} (1 + \epsilon^2 + \cdots)
         \end{equation}
@@ -238,7 +238,7 @@ Often, when solving linear ODEs or PDEs with transform methods (Laplace or Fouri
     I(x) = \int_{x}^{\infty} e^{-t^4} dt
 \end{equation}
 
-and find the small-x and large-x expansions. To get the small-x expansion, we check the Maclauren expansion for 
+and find the small-x and large-x expansions. To get the small-x expansion, we check the Maclaurin expansion for 
 
 \begin{equation}
     e^{-t^4} = 1-t^4 +  \frac{t^8}{2!} - \cdots
@@ -251,7 +251,7 @@ Trying to integrate the RHS would produce too many divergent integrals. Instead,
 \end{equation}
 
 To evaluate the first integral, take the substitution $\tau = t^4 \Rightarrow t = \tau^{\frac{1}{4}}$.
-We can then show that the left integral evaluates to $\frac{1}{4} \Gamma (\frac{1}{4}) \approx 0.9064...$. To evaluate the second integral, we can use the Maclauren expansion
+We can then show that the left integral evaluates to $\frac{1}{4} \Gamma (\frac{1}{4}) \approx 0.9064...$. To evaluate the second integral, we can use the Maclaurin expansion
 
 \begin{equation}
      \int_{0}^{x} e^{-t^4} dt =  \int_{0}^{x} 1 -t^4 + \frac{t^8}{2} \cdots dt = x - \frac{x^5}{5} + \frac{x^9}{18} - \cdots
@@ -357,7 +357,7 @@ Ex 2. On a more non-trivial example
     I(x) = \int_{-\infty}^{\infty} e^{-x\cosh{t}} dt 
 \end{align}
 
-First, we consider the leading order approximation, its ok to approximate $\cosh{t} \sim 1 + \frac{t^2}{2}$ in the neighborhood as $t\to 0$. When $t$ is large, this approximatio is not so good, but \textit{it doesn't matter} since the integrand is exponentially tiny at large $x$ and contributes only TST. We will focus on the $\epsilon$ neighborhood around $t = 0$, then consider what happens when $\epsilon \to \infty$. This is a valid asymptotic approximation because the tail error are TST. This is seen as
+First, we consider the leading order approximation, its ok to approximate $\cosh{t} \sim 1 + \frac{t^2}{2}$ in the neighborhood as $t\to 0$. When $t$ is large, this approximation is not so good, but \textit{it doesn't matter} since the integrand is exponentially tiny at large $x$ and contributes only TST. We will focus on the $\epsilon$ neighborhood around $t = 0$, then consider what happens when $\epsilon \to \infty$. This is a valid asymptotic approximation because the tail error are TST. This is seen as
 
 \begin{align}
     I(x) &\sim \int_{-\epsilon}^{\epsilon} e^{-x(1+ \frac{1}{2}t^2)} dt\\
@@ -365,24 +365,24 @@ First, we consider the leading order approximation, its ok to approximate $\cosh
     &\sim \sqrt{\frac{2\pi}{x}}e^{-x}
 \end{align}
 
-To get the higher-order terms, we return to the technique of replacing cosh with its Maclauren approximation. This motivates a more sophisticated change of variable $\cosh{(t)} = 1+ \tau^2$ (by definition). Then, convert the expression to a $\tau$ integral where $\sinh(t) dt = 2\tau d\tau$ and $dt = \frac{2\tau d\tau}{\sqrt{\cosh^2{(t)} - 1}} =\frac{2\tau d\tau}{\sqrt{(1+\tau^2)^2 - 1}} = \frac{\sqrt{2} d\tau}{\sqrt{1 + \frac{\tau^2}{2}}}$. We have converted the integral to
+To get the higher-order terms, we return to the technique of replacing cosh with its Maclaurin approximation. This motivates a more sophisticated change of variable $\cosh{(t)} = 1+ \tau^2$ (by definition). Then, convert the expression to a $\tau$ integral where $\sinh(t) dt = 2\tau d\tau$ and $dt = \frac{2\tau d\tau}{\sqrt{\cosh^2{(t)} - 1}} =\frac{2\tau d\tau}{\sqrt{(1+\tau^2)^2 - 1}} = \frac{\sqrt{2} d\tau}{\sqrt{1 + \frac{\tau^2}{2}}}$. We have converted the integral to
 
 \begin{align}
     I(x) &=  \int_{-\infty}^{\infty} e^{-x\cosh{(t)}}dt \\
     &= \int_{-\infty}^{\infty} e^{-x(1+\tau^2)} \frac{\sqrt{2}}{\sqrt{1+\frac{1}{2}\tau^2}}  d\tau
 \end{align}
 
-We consider what happens when $x\to \infty$? We know that $e^{-x\tau^2}$ gets sharply peaked about $\tau=0$. We can then write the Maclauren series for $(1+0.5 \tau^2)^{-\frac{1}{2}}$, acknowledging that this converges iff $|\frac{1}{2} \tau^2|< 1$, however the fact that it not convergent out that region is not important because it only contributes TST. We can then make the substiution
+We consider what happens when $x\to \infty$? We know that $e^{-x\tau^2}$ gets sharply peaked about $\tau=0$. We can then write the Maclaurin series for $(1+0.5 \tau^2)^{-\frac{1}{2}}$, acknowledging that this converges iff $|\frac{1}{2} \tau^2|< 1$, however the fact that it not convergent out that region is not important because it only contributes TST. We can then make the substitution
 
 \begin{equation}
     I(x) \sim \sqrt{2} e^{-x} \int_{-\infty}^{\infty} e^{-x\tau^2} (1 -\frac{\tau^2}{4} + \frac{3\tau^4}{32} - \cdots) d\tau \sim \frac{\sqrt{2\pi} e^{-x}}{\sqrt{x}} [1 - \frac{1}{8x} + \frac{9}{128x^2} - \cdots]
 \end{equation}
 
 \begin{Remark}{On the validity of this expansion}
-    Expanding $(1+ \frac{1}{2}\tau^2)^{-\frac{1}{2}}$ is valid because it converges for $|\tau| < \sqrt{2}$. This is because while the expansion diverges, it does no harm because each resulting integral contributes only TST in comparison into the main term. These steps could be rigoursly proved using "Watson's Lemma". 
+    Expanding $(1+ \frac{1}{2}\tau^2)^{-\frac{1}{2}}$ is valid because it converges for $|\tau| < \sqrt{2}$. This is because while the expansion diverges, it does no harm because each resulting integral contributes only TST in comparison into the main term. These steps could be rigorously proved using "Watson's Lemma". 
 \end{Remark}
 
-Similarly, we can use these ideas on Laplacian integrals. The most pertinant example is a classic derivation to obtain sterling's approximation to the Gamma function. However, the integrand of the Gamma function
+Similarly, we can use these ideas on Laplacian integrals. The most pertinent example is a classic derivation to obtain sterling's approximation to the Gamma function. However, the integrand of the Gamma function
 
 \begin{equation}
     \Gamma(x+1) = \int_{0}^{\infty} t^x e^{-t} dt
@@ -464,7 +464,7 @@ Moreover, if $f^\prime$ is \textbf{finite} on $[a,b]$ then
 \end{equation}
 \end{Theorem}
 
-Ex. We can further generalises this to include some function $\psi(t)$ in the exponent. Alongside the usual notion that $x\to \infty $ (rathern than the earlier $\omega$ notation) and that $\psi(t)$ generalises the earlier $t$. 
+Ex. We can further generalises this to include some function $\psi(t)$ in the exponent. Alongside the usual notion that $x\to \infty $ (rather than the earlier $\omega$ notation) and that $\psi(t)$ generalises the earlier $t$. 
 
 \begin{equation}
     I(x) = \int_{a}^{b} f(t) e^{ix\psi(t)} d
@@ -512,7 +512,7 @@ Notice that $\psi(t) = \sin{(t)} \Rightarrow \psi^\prime (t) = \cos{(t)} = 0 $ a
 
 We make the substitution $s = \sqrt{\frac{x}{2}} (t-\frac{\pi}{2})$, we can show that the following result takes the form of the class of \textbf{Fresnel integrals}
 
-\begin{Remark}{Fresnal Integrals}
+\begin{Remark}{Fresnel Integrals}
     \begin{align}
         \int_{0}^{\infty} \cos{(s^2)} ds =\int_{0}^{\infty} \sin{(s^2)} ds= \frac{1}{2}\sqrt{\frac{\pi}{2}} 
     \end{align}
@@ -581,14 +581,14 @@ where instead of looking for bell-shaped behaviour, it looks at rapid oscillatio
     \begin{equation}
         I(x) = \int_{a}^{b} h(t) e^{x\rho(t)} dt, \quad x \to \infty
     \end{equation}
-    where $h(t)$ and $\rho(t) = \phi(t) + i\psi(t)$ are analytic functions of $t\in \mathbb{C}$. The method regards $I(x)$ as a contour integral in the complex $t$-plane, with $t=u+iv$. The method deforms the intergral bounds from the real axis into a new contour $C$ on which the imaginary part of $\rho$ is a constant on thew new contour $Im(\rho(t))) = \psi$ \footnote{This may not be possible to achieve in every problem, the workaround is to have $\psi$ be a constant on piecewise sections of the contour.}. Then $I(t)$ is transformed into the integral
+    where $h(t)$ and $\rho(t) = \phi(t) + i\psi(t)$ are analytic functions of $t\in \mathbb{C}$. The method regards $I(x)$ as a contour integral in the complex $t$-plane, with $t=u+iv$. The method deforms the integral bounds from the real axis into a new contour $C$ on which the imaginary part of $\rho$ is a constant on thew new contour $Im(\rho(t))) = \psi$ \footnote{This may not be possible to achieve in every problem, the workaround is to have $\psi$ be a constant on piecewise sections of the contour.}. Then $I(t)$ is transformed into the integral
 
     \begin{align}
         I(t) &= \int_C h(t) e^{x\phi(t)} e^{ix\psi(t)} dt \\
         &=e^{x\phi} \int_C h(t)  e^{ix\psi(t)} dt
     \end{align}
 
-    Since $\psi$ is a constant, the phase is now completely stationary and the exponent can be then pulled out of the integral. Laplace's method can then be applied as $x \to \infty$ since $e^{x\phi}$ becomes sharply peaed about maximum of $\phi$.
+    Since $\psi$ is a constant, the phase is now completely stationary and the exponent can be then pulled out of the integral. Laplace's method can then be applied as $x \to \infty$ since $e^{x\phi}$ becomes sharply peaked about maximum of $\phi$.
 
 \end{Definition}
 
@@ -651,7 +651,7 @@ Notice that the phase is non-stationary on the horizontal bridge in [image], but
 
 Similarly, on the hyperbola $u = \sqrt{1+v^2}$, then $\phi = -2uv = -2v\sqrt{1+v^2} \quad  (0\leq v < \infty)$. This can be seen in [diagram] because $\phi$ takes a maximum ($\phi=0$)at $u=1, v=0$  and decreases to $-\infty$ as $v \to \infty$. 
 
-On the bridge $C_2$, we don't have $\psi$ as a constant. However, it does not matter since the integral $\int_{C_2} e^{-xt^2} dt \to 0$ as $V \to \infty$. A trianngle inequality argument can be used to show this
+On the bridge $C_2$, we don't have $\psi$ as a constant. However, it does not matter since the integral $\int_{C_2} e^{-xt^2} dt \to 0$ as $V \to \infty$. A triangle inequality argument can be used to show this
 
 \begin{align}
     \int_{C_2} e^{-xt^2} dt = |\int_{C_2} e^{-2xuv + ix(u^2-v^2)} dt| &\leq  \int_{C_2} e^{-2xuv)} dt \\
@@ -712,7 +712,7 @@ The method of saddle points is a further extension of the method of steepest des
 where $\rho(t) = \phi(t) + i \psi(t)$ is an analytic function of complex variable $t = u+iv$. In the previous lecture, we saw that keeping the phase stationary by restricting $\psi$ along constant contours. The Laplace integral will reduce to an integral that can be approximated by Laplace's method, where points of dominant $\phi$ make the dominant contribution to $I(x)$. In the last lecture, we found a solution for the case where the contour had an endpoint maximum. What to do if $\phi$ has an interior maximum along its constant $\psi$ contour?
 
 [diagram]\newline
-Suppose that $\phi_{\text{max}}$ occurs at some inner point $t=t_0$. Let $\hat{\tau}$ be the unit tangent vector at $t_0$. Then the directional derivative $\frac{d\psi}{ds} =0$ at $t_0$ beause $\psi$ is constant on the contour\footnote{Here $ s$ parametrises the curve}. Additionally,   $\frac{d\phi}{ds} =0$ at $t=t_0$,  by assumption of being a maximum. So
+Suppose that $\phi_{\text{max}}$ occurs at some inner point $t=t_0$. Let $\hat{\tau}$ be the unit tangent vector at $t_0$. Then the directional derivative $\frac{d\psi}{ds} =0$ at $t_0$ because $\psi$ is constant on the contour\footnote{Here $ s$ parametrises the curve}. Additionally,   $\frac{d\phi}{ds} =0$ at $t=t_0$,  by assumption of being a maximum. So
 \begin{equation}
     \frac{d}{ds} (\phi + i\psi) = 0
 \end{equation}
@@ -730,7 +730,7 @@ Ex. Suppose $\rho(t) = it^2$, then $\rho^\prime(t) = 2it = 0$ at $t=0$. We then 
 We know that curves of steepest descent (or ascent) for $\phi$ satisfy a constant $\psi$. At the origin $t=0$, we have $u=v=0$ so $\psi = 0$ there. The contour $\psi = 0= u^2-v^2$ implies $u=\pm v$. From the following diagram,
 [drawing]
 \newline
-we observe qualitatively that this looks like a saddle where two opposite parabolas intersect, where one direction would lead uphill while another direction would lead downhill. Ex. Consider the bessel function
+we observe qualitatively that this looks like a saddle where two opposite parabolas intersect, where one direction would lead uphill while another direction would lead downhill. Ex. Consider the Bessel function
 
 \begin{align}
     J_0 (s) &= \frac{1}{\pi} \int_{0}^{\pi} \cos{(x\sin{(t)})} dt \\
@@ -742,7 +742,7 @@ from the previous lectures, we found an approximation by stationary phase to pro
     J_0 (x) \sim \sqrt{\frac{2}{x\pi}} \cos{(x- \frac{\pi}{4})}, \quad (x\to \infty)
 \end{align}
 
-we now proceed to ontain the higher-order terms in asymptotic expansion via saddle points. Here we set $\rho(t) = i\sin{(t)}$ and deform the contour to a curve of stationary $\psi$
+we now proceed to obtain the higher-order terms in asymptotic expansion via saddle points. Here we set $\rho(t) = i\sin{(t)}$ and deform the contour to a curve of stationary $\psi$
 
 [diagram] \newline
 
