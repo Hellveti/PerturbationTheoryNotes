@@ -713,5 +713,48 @@ The method of saddle points is a further extension of the method of steepest des
 where $\rho(t) = \phi(t) + i \psi(t)$ is an analytic function of complex variable $t = u+iv$. In the previous lecture, we saw that keeping the phase stationary by restricting $\psi$ along constant contours. The Laplace integral will reduce to an integral that can be approximated by Laplace's method, where points of dominant $\phi$ make the dominant contribution to $I(x)$. In the last lecture, we found a solution for the case where the contour had an endpoint maximum. What to do if $\phi$ has an interior maximum along its constant $\psi$ contour?
 
 [diagram]\newline
-Suppose 
+Suppose that $\phi_{\text{max}}$ occurs at some inner point $t=t_0$. Let $\hat{\tau}$ be the unit tangent vector at $t_0$. Then the directional derivative $\frac{d\psi}{ds} =0$ at $t_0$ beause $\psi$ is constant on the contour\footnote{Here $ s$ parametrises the curve}. Additionally,   $\frac{d\phi}{ds} =0$ at $t=t_0$,  by assumption of being a maximum. So
+\begin{equation}
+    \frac{d}{ds} (\phi + i\psi) = 0
+\end{equation}
+at $t=t_0$ implies $\frac{d\rho}{ds}=0$ in the direction $\hat{\tau}$. This is an important insight because we have assumed that $\rho$ is an analytic function. And by the definition of analyticity, if its derivative is 0 in some specific direction, it implies that the derivative is the same in all directions at $t=t_0$. Hence $\rho^\prime(t_0) = 0$ if $\phi$ has an interior maximum along a constant $\psi$ contour. 
+
+\begin{Definition}{Saddle Point}
+    A point $t_0$ where $\rho^\prime (t_0) = 0$ is a 'saddle point' 
+\end{Definition}
+
+Ex. Suppose $\rho(t) = it^2$, then $\rho^\prime(t) = 2it = 0$ at $t=0$. We then observe
+\begin{equation}
+    \rho = i(u+iv)^2 = i(u^2-v^2) -2uv  \Rightarrow \phi = -2uv, \psi = u^2-v^2
+\end{equation}
+
+We know that curves of steepest descent (or ascent) for $\phi$ satisfy a constant $\psi$. At the origin $t=0$, we have $u=v=0$ so $\psi = 0$ there. The contour $\psi = 0= u^2-v^2$ implies $u=\pm v$. From the following diagram,
+[drawing]
+\newline
+we observe qualitatively that this looks like a saddle where two opposite parabolas intersect, where one direction would lead uphill while another direction would lead downhill. Ex. Consider the bessel function
+
+\begin{align}
+    J_0 (s) &= \frac{1}{\pi} \int_{0}^{\pi} \cos{(x\sin{(t)})} dt \\
+    &= \frac{1}{\pi} \Re{(\int_{0}^{\pi} e^{ix\sin{(t)}})} dt
+\end{align}
+
+from the previous lectures, we found an approximation by stationary phase to produce
+\begin{align}
+    J_0 (x) \sim \sqrt{\frac{2}{x\pi}} \cos{(x- \frac{\pi}{4})}, \quad (x\to \infty)
+\end{align}
+
+we now proceed to ontain the higher-order terms in asymptotic expansion via saddle points. Here we set $\rho(t) = i\sin{(t)}$ and deform the contour to a curve of stationary $\psi$
+
+[diagram] \newline
+
+Here, we have chosen a new contour such that $\psi = \Im{(\rho)} =  \Im{(i\sin{(t)})} $  is a constant on each piece of the contour
+
+\begin{align}
+    \sin{(t)} = \sin{(u+iv)} &= \sin{(u)}\cos{(iv)} + cos{(u)}\sin{(iv)} \\
+    &=  \sin{(u)}\cosh{(v)} + icos{(u)}\sinh{(v)}\\
+    \Longrightarrow \Im{(i\sin{(t)})} = \psi &= \sin{(u)} \sinh{(v)} \\
+    \Longrightarrow \phi &= -\cos{(u)}\sinh{(v)}
+\end{align}
+
+At both endpoints, we see that $u=v=0$ and $u=\pi , v=0$. Since we require $\psi = \sin{(u)\cosh{(v)}} = 0$ on the contour, it implies that the contour are the vertical lines at $u=0 $ or $u=\pi$. 
 \end{document}
